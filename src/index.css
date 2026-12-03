@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-accent: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --color-charcoal: #101114;
+  --color-slate-dark: #191C22;
+  --color-offwhite: #F5F3EF;
+  --color-softgray: #A5A7AE;
+  --color-electric: #648CFF;
+  --color-champagne: #C6A878;
+}
+
+@layer base {
+  html {
+    background-color: #101114;
+    color: #F5F3EF;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: #101114;
+    color: #F5F3EF;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Sora", system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+}
+
+/* Subtle luxury grain & ambient backdrop */
+.editorial-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(245, 243, 239, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 243, 239, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.glass-panel {
+  background: linear-gradient(
+    135deg,
+    rgba(25, 28, 34, 0.78) 0%,
+    rgba(25, 28, 34, 0.54) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(245, 243, 239, 0.08);
+}
+
+.glass-panel-hover {
+  transition: border-color 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(100, 140, 255, 0.34);
+  box-shadow: 0 20px 50px -24px rgba(100, 140, 255, 0.25);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #101114;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #272B34;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3A4150;
+}
+
+/* Print Stylesheet: Isolates the ATS white resume cleanly */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111318 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    scroll-behavior: auto !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #resume-sheet,
+  #resume-sheet * {
+    visibility: visible !important;
+  }
+
+  #resume-sheet {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    color: #111318 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
